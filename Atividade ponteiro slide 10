@@ -1,0 +1,346 @@
+QUESTAO 1 - 
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int v[12], par[12], cont[12] = {0};
+    int i, j, qp = 0, qprod = 0;
+    char nome[12][50], aux[50];
+    float preco[12], temp;
+
+    for (i = 0; i < 12; i++) {
+        printf("Digite um numero: ");
+        scanf("%d", &v[i]);
+    }
+
+    for (i = 0; i < 12; i++) {
+        if (cont[i] == 0) {
+            cont[i] = 1;
+
+            for (j = i + 1; j < 12; j++)
+                if (v[i] == v[j]) cont[i]++;
+
+            for (j = 0; j < i; j++)
+                if (v[i] == v[j]) cont[i] = -1;
+        }
+    }
+
+    for (i = 0; i < 12; i++) {
+        if (cont[i] > 0) {
+            printf("%d aparece %d vezes\n", v[i], cont[i]);
+
+            if (cont[i] % 2 == 0)
+                par[qp++] = v[i];
+            else {
+                for (j = 0; j < v[i] && qprod < 12; j++) {
+                    printf("Nome: ");
+                    scanf(" %[^\n]", nome[qprod]);
+                    printf("Preco: ");
+                    scanf("%f", &preco[qprod]);
+                    qprod++;
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < qprod - 1; i++)
+        for (j = i + 1; j < qprod; j++)
+            if (strcmp(nome[i], nome[j]) > 0) {
+                strcpy(aux, nome[i]);
+                strcpy(nome[i], nome[j]);
+                strcpy(nome[j], aux);
+
+                temp = preco[i];
+                preco[i] = preco[j];
+                preco[j] = temp;
+            }
+
+    for (i = 0; i < qp - 1; i++)
+        for (j = i + 1; j < qp; j++)
+            if (par[i] < par[j]) {
+                int t = par[i];
+                par[i] = par[j];
+                par[j] = t;
+            }
+
+    printf("\nVetor original: ");
+    for (i = 0; i < 12; i++) printf("%d ", v[i]);
+
+    printf("\n\nProdutos:\n");
+    for (i = 0; i < qprod; i++)
+        printf("%s - R$ %.2f\n", nome[i], preco[i]);
+
+    printf("\nNumeros pares em ordem decrescente: ");
+    for (i = 0; i < qp; i++) printf("%d ", par[i]);
+
+    return 0;
+
+QUESTAO 2- 
+
+#include <stdio.h>
+
+int main() {
+    int v[10], pos[10], neg[10];
+    int i, p = 0, n = 0, j, aux;
+
+    for (i = 0; i < 10; i++) {
+        printf("Digite um numero: ");
+        scanf("%d", &v[i]);
+
+        if (v[i] > 0 && v[i] % 2 == 0)
+            pos[p++] = v[i];
+
+        if (v[i] < 0 && v[i] % 2 != 0)
+            neg[n++] = v[i];
+    }
+
+    for (i = 0; i < p - 1; i++)
+        for (j = i + 1; j < p; j++)
+            if (pos[i] > pos[j]) {
+                aux = pos[i];
+                pos[i] = pos[j];
+                pos[j] = aux;
+            }
+
+    for (i = 0; i < n - 1; i++)
+        for (j = i + 1; j < n; j++)
+            if (neg[i] > neg[j]) {
+                aux = neg[i];
+                neg[i] = neg[j];
+                neg[j] = aux;
+            }
+
+    printf("\nPositivos e pares: ");
+    for (i = 0; i < p; i++) printf("%d ", pos[i]);
+
+    printf("\nNegativos e impares: ");
+    for (i = 0; i < n; i++) printf("%d ", neg[i]);
+
+    return 0;
+}
+
+QUESTAO 3 -
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int v[15], cont[15] = {0};
+    char animais[225][50];
+    int i, j, k, soma, qtd = 0, primo;
+
+    for (i = 0; i < 15; i++) {
+        printf("Digite um numero: ");
+        scanf("%d", &v[i]);
+    }
+
+    for (i = 0; i < 15; i++) {
+        if (cont[i] == 0) {
+            cont[i] = 1;
+
+            for (j = i + 1; j < 15; j++)
+                if (v[i] == v[j]) cont[i]++;
+
+            for (j = 0; j < i; j++)
+                if (v[i] == v[j]) cont[i] = -1;
+        }
+
+        if (cont[i] > 1) {
+            printf("\n%d aparece %d vezes\n", v[i], cont[i]);
+
+            if (cont[i] % 2 != 0) {
+                primo = v[i] > 1;
+
+                for (j = 2; j < v[i]; j++)
+                    if (v[i] % j == 0) primo = 0;
+
+                if (primo) {
+                    soma = v[i] * cont[i];
+
+                    for (k = 0; k < soma; k++) {
+                        printf("Nome do animal: ");
+                        scanf(" %[^\n]", animais[qtd++]);
+                    }
+                }
+            }
+        }
+    }
+
+    printf("\nAnimais cadastrados:\n");
+    for (i = 0; i < qtd; i++)
+        printf("%s\n", animais[i]);
+
+    return 0;
+}
+
+QUESTAO 4 - 
+
+#include <stdio.h>
+
+int fib(int n) {
+    int a = 0, b = 1, s = 0, c;
+    for (int i = 0; i < n; i++) {
+        s += a;
+        c = a + b;
+        a = b;
+        b = c;
+    }
+    return s;
+}
+
+int primo(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i < n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+
+int main() {
+    char nome[5][50];
+    int r[5], g[5] = {0}, p = -1, s = -1, t = -1;
+    float media = 0;
+
+    for (int i = 0; i < 5; i++) {
+        printf("Nome: ");
+        scanf(" %[^\n]", nome[i]);
+        int n;
+        printf("Numero: ");
+        scanf("%d", &n);
+        r[i] = fib(n);
+        media += r[i];
+    }
+
+    media /= 5;
+
+    for (int i = 0; i < 5; i++)
+        if (primo(r[i]) && (p == -1 || r[i] > r[p])) p = i;
+
+    if (p != -1) g[p] = 1;
+
+    for (int i = 0; i < 5; i++)
+        if (!g[i] && r[i] % 2 == 0 && (s == -1 || r[i] > r[s])) s = i;
+
+    if (s != -1) g[s] = 1;
+
+    for (int i = 0; i < 5; i++)
+        if (!g[i] && r[i] > media && (t == -1 || r[i] > r[t])) t = i;
+
+    if (p != -1) printf("1 lugar: %s\n", nome[p]);
+    if (s != -1) printf("2 lugar: %s\n", nome[s]);
+    if (t != -1) printf("3 lugar: %s\n", nome[t]);
+
+    return 0;
+}
+
+QUESTÃO 5- 
+
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+
+double fat(int n) {
+    double f = 1;
+    for (int i = 1; i <= n; i++) f *= i;
+    return f;
+}
+
+double media(int v[], int n) {
+    double s = 0, p = 0;
+    for (int i = 0; i < n; i++) {
+        s += v[i] * (i + 1);
+        p += i + 1;
+    }
+    return s / p;
+}
+
+int main() {
+    char nome[4][50], aux[50];
+    int idade[4], n, i, j, k, v[4][100], temp[100];
+    double id[4], m[4], diagonal, a = -1, b = -1;
+
+    printf("Quantidade de valores (maximo 100): ");
+    scanf("%d", &n);
+
+    for (i = 0; i < 4; i++) {
+        printf("\nNome: ");
+        scanf(" %[^\n]", nome[i]);
+
+        printf("Idade: ");
+        scanf("%d", &idade[i]);
+
+        id[i] = fat(idade[i]) / 2;
+
+        for (j = 0; j < i; j++) {
+            if (id[i] == id[j]) {
+                id[i] = pow(fat(idade[i] / 2), n);
+
+                while (1) {
+                    int igual = 0;
+                    for (k = 0; k < i; k++)
+                        if (id[i] == id[k]) igual = 1;
+
+                    if (!igual) break;
+                    id[i]++;
+                }
+            }
+        }
+
+        for (j = 0; j < n; j++) {
+            printf("Valor: ");
+            scanf("%d", &v[i][j]);
+
+            if (v[i][j] >= 0) {
+                if (a == -1) a = v[i][j];
+                else if (b == -1) b = v[i][j];
+            }
+        }
+
+        m[i] = media(v[i], n);
+    }
+
+    // Ordenar nomes e dados
+    for (i = 0; i < 3; i++)
+        for (j = i + 1; j < 4; j++)
+            if (strcmp(nome[i], nome[j]) > 0) {
+                strcpy(aux, nome[i]);
+                strcpy(nome[i], nome[j]);
+                strcpy(nome[j], aux);
+
+                double d = id[i];
+                id[i] = id[j];
+                id[j] = d;
+
+                d = m[i];
+                m[i] = m[j];
+                m[j] = d;
+
+                for (k = 0; k < n; k++) {
+                    temp[k] = v[i][k];
+                    v[i][k] = v[j][k];
+                    v[j][k] = temp[k];
+                }
+            }
+
+    if (b == -1) {
+        printf("\nNao foi possivel calcular a diagonal.\n");
+        return 0;
+    }
+
+    diagonal = sqrt(a * a + b * b);
+
+    printf("\nDiagonal: %.2f\n", diagonal);
+
+    for (i = 0; i < 4; i++) {
+        printf("%s - ", nome[i]);
+
+        if (m[i] > diagonal) printf("Acima da diagonal\n");
+        else if (m[i] < diagonal) printf("Abaixo da diagonal\n");
+        else printf("Sobre a diagonal\n");
+    }
+
+    return 0;
+}
+
+
+}
